@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe - CodeCraft</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        background: #0c1022;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    h1{
+        margin-bottom: 20px;
+        font-size: 40px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        color: #00eaff;
+    }
+
+    .game-container{
+        display: grid;
+        grid-template-columns: repeat(3, 100px);
+        gap: 10px;
+    }
+
+    .cell{
+        width: 100px;
+        height: 100px;
+        background: #1a2335;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 40px;
+        cursor: pointer;
+        transition: .2s;
+    }
+    .cell:hover{
+        background: #222c43;
+    }
+
+    #status{
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    #reset{
+        margin-top: 20px;
+        padding: 10px 25px;
+        font-size: 18px;
+        border: none;
+        background: #00d9ff;
+        color: black;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    #reset:hover{
+        background: #03bfe0;
+    }
+
+    @media(max-width:500px){
+        .game-container{
+            grid-template-columns: repeat(3, 80px);
+        }
+        .cell{
+            width: 80px;
+            height: 80px;
+            font-size: 32px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Tic Tac Toe - CODE CRAFT</h1>
+
+<div class="game-container">
+    <div class="cell" onclick="play(this,0)"></div>
+    <div class="cell" onclick="play(this,1)"></div>
+    <div class="cell" onclick="play(this,2)"></div>
+    <div class="cell" onclick="play(this,3)"></div>
+    <div class="cell" onclick="play(this,4)"></div>
+    <div class="cell" onclick="play(this,5)"></div>
+    <div class="cell" onclick="play(this,6)"></div>
+    <div class="cell" onclick="play(this,7)"></div>
+    <div class="cell" onclick="play(this,8)"></div>
+</div>
+
+<p id="status">Player X's Turn</p>
+<button id="reset" onclick="resetGame()">Restart</button>
+
+<script>
+    let board = ["","","","","","","","",""];
+    let currentPlayer = "X";
+    let gameActive = true;
+
+    const winningPatterns = [
+        [0,1,2], [3,4,5], [6,7,8],      // rows
+        [0,3,6], [1,4,7], [2,5,8],      // columns
+        [0,4,8], [2,4,6]                // diagonals
+    ];
+
+    function play(cell, index){
+        if(board[index] !== "" || !gameActive) return;
+
+        board[index] = currentPlayer;
+        cell.textContent = currentPlayer;
+
+        if(checkWin()){
+            document.getElementById("status").innerHTML = `🎉 Player ${currentPlayer} Wins!`;
+            gameActive = false;
+            return;
+        }
+
+        if(board.every(cell => cell !== "")){
+            document.getElementById("status").innerHTML = "🤝 It's a Draw!";
+            gameActive = false;
+            return;
+        }
+
+        currentPlayer = currentPlayer === "X" ? "O" : "X";
+        document.getElementById("status").innerHTML = `Player ${currentPlayer}'s Turn`;
+    }
+
+    function checkWin(){
+        return winningPatterns.some(pattern=>{
+            return pattern.every(index => board[index] === currentPlayer);
+        });
+    }
+
+    function resetGame(){
+        board = ["","","","","","","","",""];
+        currentPlayer = "X";
+        gameActive = true;
+        document.getElementById("status").innerHTML = "Player X's Turn";
+        document.querySelectorAll(".cell").forEach(cell => cell.textContent="");
+    }
+</script>
+
+</body>
+</html>
